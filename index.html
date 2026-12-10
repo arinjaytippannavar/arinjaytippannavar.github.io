@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Arinjay Tippannavar portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Arinjay Tippannavar, data architect and AI engineer in Pune. 12 years in databases and data platforms on AWS, now building AI agents that answer from governed data.">
+<link rel="canonical" href="https://arinjaytippannavar.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://arinjaytippannavar.github.io/">
+<meta property="og:image" content="https://arinjaytippannavar.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Arinjay Tippannavar, data architect and AI engineer">
+<meta property="og:description" content="Case studies in AI agents on governed data, multi-tenant data architecture and cost pipelines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Arinjay Tippannavar","jobTitle":"Data Architect and AI Engineer","email":"mailto:arinjay.tippannavar@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Pune","addressCountry":"IN"},"worksFor":{"@type":"Organization","name":"ZS Associates"},"alumniOf":{"@type":"CollegeOrUniversity","name":"DKTE Society's Textile and Engineering Institute"},"sameAs":["https://www.linkedin.com/in/arinjaytippannavar"],"knowsAbout":["Data architecture","Data engineering","PostgreSQL","Amazon Aurora","Snowflake","Apache Spark","dbt","AI agents","Retrieval-augmented generation","LangGraph","Amazon Bedrock AgentCore","Amazon Redshift","FinOps"]}</script>
+<style>
+/* VOICE  occasion: a personal site, calm and exact, set like a technical bulletin
+   IDEA   an observability trace of one agent request, the thing his work makes safe and exact
+   PICTURE the hero trace: question, plan, access check, SQL tool, exact answer; cases use route lines
+   COLOUR white ground, ink #14161a, deep teal fields #0b5d63, orange #d9480f only for the checked step
+   TYPE   Libre Caslon Text for name, titles and figures; Inter for text; IBM Plex Mono for tool names
+   LAYOUT title across the top, trace two-thirds beside a ruled figures column; phone: title, trace, figures */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e4ecec);--mute:light-dark(#566068,#9db0b0);--teal:light-dark(#0b5d63,#5ec4bf);--field:light-dark(#0b5d63,#0f3335);--soft:light-dark(#edf4f3,#13292a);--rule:light-dark(#d9dfe0,#26403f);--acc:light-dark(#d9480f,#ff8f57)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+code{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.9em;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid rgba(255,255,255,.72);background:transparent;color:#fff;font:600 15px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:rgba(255,255,255,.12)}
+.btn.solid{background:#fff;border-color:#fff;color:#0b5d63}
+.btn.solid:hover{background:#e3efee}
+.status{display:block;min-height:1.6em;margin-top:8px;font-size:14px;color:rgba(255,255,255,.86)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--field);color:#fff}
+.nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 22px;margin:-8px 0 clamp(20px,4vw,48px);font-size:15px}
+.nav a{padding:10px 2px;text-decoration:none;opacity:.88}
+.nav a:hover{opacity:1;text-decoration:underline}
+.hero h1{font-size:clamp(46px,6.4vw,86px);line-height:1}
+.role{margin:16px 0 0;font-size:clamp(18px,2.2vw,22px);font-weight:500}
+.lead{max-width:60ch;margin:10px 0 0;font-size:17px;color:rgba(255,255,255,.88)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media (max-width:1000px){.top{grid-template-columns:1fr}}
+.trace{margin:0;padding:clamp(16px,2.4vw,26px);border-radius:16px;background:var(--bg);color:var(--ink)}
+.trace figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px}
+.trace figcaption b{font:400 23px "Libre Caslon Text",Georgia,serif}
+.trace figcaption small{font-size:13px;color:var(--mute)}
+.q{margin:14px 0 18px;padding:12px 14px;border-radius:10px;background:var(--soft)}
+.rows{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:12px;align-items:center}
+.row .l{font-size:15px;line-height:1.3}
+.row .l small{display:block;font-size:13px;color:var(--mute)}
+.track{position:relative;height:14px;border-radius:7px;background:var(--soft)}
+.bar{position:absolute;inset:0 auto 0 var(--x);width:max(var(--w),6px);border-radius:7px;background:var(--teal);transform-origin:left;animation:grow .55s ease-out both;animation-delay:var(--d)}
+.row.key .bar{background:var(--acc)}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.ans{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-top:16px;padding-top:16px;border-top:1px solid var(--rule)}
+.ans b{font:400 clamp(36px,5vw,52px)/1 "Libre Caslon Text",Georgia,serif;color:var(--teal);white-space:nowrap}
+.ans span{max-width:42ch;font-size:15px;color:var(--mute)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;margin:clamp(28px,4vw,48px) 0 0;padding:0;list-style:none}
+.figs li{padding:16px 0 4px;border-top:1px solid rgba(255,255,255,.34)}
+.figs b{display:block;font:400 clamp(32px,3.4vw,44px)/1.05 "Libre Caslon Text",Georgia,serif;white-space:nowrap}
+.figs span{font-size:15px;color:rgba(255,255,255,.86)}
+@media (max-width:1000px){.figs{grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr))}}
+@media (max-width:600px){.row{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
+<header class="hero band">
+  <div class="wrap">
+    <nav class="nav" aria-label="Sections">
+      <a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="top">
+      <div>
+        <h1>Arinjay Tippannavar</h1>
+        <p class="role">Data architect and AI engineer in Pune, open to relocation</p>
+        <p class="lead">12 years in databases and data platforms, 8+ of them on AWS. Now I build the data layer and access rules that let AI agents answer from company data with exact, auditable numbers.</p>
+        <div class="cta">
+          <a class="btn solid" href="#work">See selected work</a>
+          <button class="btn" type="button" data-copy>Copy email</button>
+          <a class="btn" href="https://www.linkedin.com/in/arinjaytippannavar">LinkedIn</a>
+        </div>
+        <span class="status" data-copy-status aria-live="polite"></span>
+      </div>
+      <figure class="trace" aria-label="Trace of one agent request: the agent picks a tool, access is checked, a read-only SQL query runs, and the answer comes back as an exact figure.">
+        <figcaption><b>One agent request, traced</b><small>Illustration with sample data</small></figcaption>
+        <p class="q">"How much did our analytics project spend on databases in November?"</p>
+        <div class="rows">
+          <div class="row"><div class="l">Understand the question</div><div class="track"><i class="bar" style="--x:0%;--w:6%;--d:.1s"></i></div></div>
+          <div class="row"><div class="l">Choose the right tool</div><div class="track"><i class="bar" style="--x:6%;--w:28%;--d:.35s"></i></div></div>
+          <div class="row key"><div class="l">Check access<small>on every request</small></div><div class="track"><i class="bar" style="--x:34%;--w:3%;--d:.7s"></i></div></div>
+          <div class="row"><div class="l">Run the SQL query<small>read-only</small></div><div class="track"><i class="bar" style="--x:37%;--w:8%;--d:.95s"></i></div></div>
+          <div class="row"><div class="l">Write the answer</div><div class="track"><i class="bar" style="--x:45%;--w:52%;--d:1.2s"></i></div></div>
+        </div>
+        <div class="ans"><b>$4,212.18</b><span>an exact figure from the billing data, not calculated by the model</span></div>
+      </figure>
+    </div>
+    <ul class="figs">
+        <li><b>12 yrs</b><span>in databases and data platforms</span></li>
+        <li><b>600+</b><span>AWS RDS and Aurora instances run</span></li>
+        <li><b>~$300K</b><span>AWS savings through December 2026</span></li>
+        <li><b>2</b><span>AI agents live with users</span></li>
+    </ul>
+  </div>
+</header>
+
+<style>
+.sec-h{font-size:clamp(32px,4.4vw,48px)}
+.sec-p{max-width:62ch;margin:10px 0 0;color:var(--mute)}
+.grp{margin-top:clamp(34px,5vw,60px)}
+.grp>h3{padding-bottom:12px;border-bottom:2px solid var(--ink);font-size:clamp(24px,3vw,30px)}
+.case{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,3.5vw,56px);padding:clamp(24px,3vw,36px) 0;border-bottom:1px solid var(--rule)}
+@media (max-width:1100px){.case{grid-template-columns:1fr}}
+.case h4,.pair h4{font-size:clamp(22px,2.4vw,27px);line-height:1.15}
+.pb{margin:10px 0 0;color:var(--mute)}
+.case ul{margin:12px 0 0;padding-left:1.15em}
+.case li{margin:6px 0}
+.res{margin:12px 0 0;font-weight:600}
+.stk{margin:12px 0 0;font-size:14px;color:var(--mute)}
+.tag{display:inline-block;margin-left:10px;padding:2px 10px;border:1px solid var(--rule);border-radius:999px;font:600 13px Inter,system-ui,sans-serif;letter-spacing:0;color:var(--mute);vertical-align:middle}
+.vis{align-self:center;padding:clamp(18px,2.5vw,30px);border-radius:16px;background:var(--soft)}
+.vis .note{margin:20px 0 0;font-size:14px;color:var(--mute)}
+.route{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));margin:0;padding:0;list-style:none}
+.route li{position:relative;padding:38px 6px 0;text-align:center;font-size:14px;line-height:1.35}
+.route li::before{content:"";position:absolute;z-index:1;top:0;left:50%;width:26px;height:26px;margin-left:-13px;border:5px solid var(--teal);border-radius:50%;background:var(--bg)}
+.route li:not(:last-child)::after{content:"";position:absolute;top:10px;left:50%;width:100%;height:6px;background:var(--teal)}
+.route li.key::before{border-color:var(--acc);background:var(--acc)}
+.route b{display:block;font-weight:600}
+.route span{display:block;font-size:13px;color:var(--mute)}
+@media (max-width:600px){.route{grid-template-columns:1fr}.route li{padding:2px 0 20px 42px;text-align:left}.route li::before{left:0;margin-left:0}.route li:not(:last-child)::after{top:13px;left:10px;width:6px;height:100%}}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:clamp(20px,3.5vw,56px);padding:clamp(24px,3vw,36px) 0;border-bottom:1px solid var(--rule)}
+.pair p{margin:10px 0 0}
+.inst{padding:14px;border:2px solid var(--teal);border-radius:12px;background:var(--bg)}
+.inst p{margin:0;font-size:14px;font-weight:600}
+.tm{width:100%;border-collapse:separate;border-spacing:6px;font-size:13px}
+.tm th{font-weight:600;color:var(--mute);text-align:left;white-space:nowrap}
+.tm td{padding:14px 10px;border-radius:8px;background:var(--soft)}
+.tm i{display:block;width:var(--w);height:8px;border-radius:4px;background:var(--teal)}
+.facts{margin:0;padding:0;list-style:none}
+.facts li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:20px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--rule)}
+.facts b{font:400 clamp(28px,3.4vw,38px)/1 "Libre Caslon Text",Georgia,serif;color:var(--teal);white-space:nowrap}
+@media (max-width:600px){.facts li{grid-template-columns:1fr;gap:6px}}
+</style>
+<main>
+<section id="work" class="band">
+  <div class="wrap">
+    <h2 class="sec-h">Selected work</h2>
+    <p class="sec-p">From my role at ZS Associates. Client and internal names are left out, and each case is described at the level I can share publicly.</p>
+
+    <div class="grp">
+      <h3>AI agents that answer from governed data</h3>
+
+      <article class="case">
+        <div>
+          <h4>A FinOps agent that answers with exact numbers</h4>
+          <p class="pb">Finance answered cost questions by hand from large monthly spreadsheets.</p>
+          <ul>
+            <li>Built the billing data mart in PostgreSQL, with SQL functions that return exact chargeback figures for any project and month.</li>
+            <li>Connected it to a FinOps agent on Amazon Bedrock AgentCore through read-only access, and wrote the agent's prompt and knowledge base.</li>
+          </ul>
+          <p class="res">Accuracy validated with FinOps. Live as of December 2026.</p>
+          <p class="stk">Stack: Amazon Bedrock AgentCore, PostgreSQL, SQL</p>
+        </div>
+        <div class="vis">
+          <ol class="route" style="--n:4" aria-label="Request route: finance question, FinOps agent on Bedrock AgentCore, read-only SQL, billing data">
+            <li><b>Finance question</b><span>in plain words</span></li>
+            <li><b>FinOps agent</b><span>Bedrock AgentCore</span></li>
+            <li class="key"><b>SQL functions</b><span>read-only, exact</span></li>
+            <li><b>Billing data</b><span>loaded monthly</span></li>
+          </ol>
+          <p class="note">Numbers come from the database, not from the model, so they match the books.</p>
+        </div>
+      </article>
+
+      <article class="case">
+        <div>
+          <h4>Access checked on every agent request</h4>
+          <p class="pb">Agents that read company data need access that can be removed at once and reviewed later.</p>
+          <ul>
+            <li>Designed role-based access for the FinOps agent on PostgreSQL, with approvals and regular access reviews.</li>
+            <li>Every request is checked at the gateway, so removing someone's access works immediately.</li>
+            <li>Wrote the team guide for safe, read-only database access by AI agents.</li>
+          </ul>
+          <p class="stk">Stack: PostgreSQL roles, IAM, RDS Data API</p>
+        </div>
+        <div class="vis">
+          <ol class="route" style="--n:4" aria-label="Access route: agent request, gateway checks access, read-only query runs, access reviews">
+            <li><b>Agent request</b><span>from a user</span></li>
+            <li class="key"><b>Gateway</b><span>checks access</span></li>
+            <li><b>Query runs</b><span>read-only</span></li>
+            <li><b>Access reviews</b><span>approve and recertify</span></li>
+          </ol>
+        </div>
+      </article>
+
+      <article class="case">
+        <div>
+          <h4>An RCA agent on Amazon Bedrock AgentCore <span class="tag">Design</span></h4>
+          <p class="pb">Root-cause analysis for database incidents was done by hand.</p>
+          <ul>
+            <li>Designed an agent on Amazon Bedrock AgentCore that starts an investigation when a database event fires and emails the root-cause report.</li>
+            <li>Wrote its knowledge base and investigation playbook.</li>
+          </ul>
+          <p class="stk">Stack: Amazon Bedrock AgentCore, EventBridge</p>
+        </div>
+        <div class="vis">
+          <ol class="route" style="--n:4" aria-label="RCA route: database event, EventBridge trigger, AgentCore agent, emailed report">
+            <li><b>Database event</b><span>alarm or failover</span></li>
+            <li><b>EventBridge</b><span>starts the run</span></li>
+            <li class="key"><b>AgentCore agent</b><span>playbook and knowledge base</span></li>
+            <li><b>RCA report</b><span>sent by email</span></li>
+          </ol>
+        </div>
+      </article>
+
+      <article class="case">
+        <div>
+          <h4>A RAG assistant that writes SQL</h4>
+          <p class="pb">Developers wanted help writing and tuning queries against real schemas.</p>
+          <ul>
+            <li>Built an assistant that retrieves context from pgvector and asks a model on Amazon Bedrock for SQL.</li>
+            <li>Served it with Python and Flask on Aurora PostgreSQL.</li>
+          </ul>
+          <p class="stk">Stack: Python, Flask, Amazon Bedrock, Aurora PostgreSQL, pgvector</p>
+        </div>
+        <div class="vis">
+          <ol class="route" style="--n:4" aria-label="RAG route: developer question, pgvector search, LLM on Bedrock, SQL suggestion">
+            <li><b>Developer question</b><span>what to query</span></li>
+            <li class="key"><b>pgvector search</b><span>Aurora PostgreSQL</span></li>
+            <li><b>LLM</b><span>Amazon Bedrock</span></li>
+            <li><b>SQL suggestion</b><span>written and tuned</span></li>
+          </ol>
+        </div>
+      </article>
+
+      <div class="pair">
+        <article>
+          <h4>DB Agent for the DBA team</h4>
+          <p>Built a database operations agent in Copilot Studio for root-cause checks, anomalies, configuration mismatches and recommendations. Rolled it out to the whole DBA team in October 2026.</p>
+        </article>
+        <article>
+          <h4>Splunk MCP agent</h4>
+          <p>Wrote the prompt, query schema and knowledge base that let an MCP agent answer the cloud team's questions from Splunk.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="grp">
+      <h3>Data architecture and cost pipelines</h3>
+
+      <article class="case">
+        <div>
+          <h4>Cost per tenant, by design</h4>
+          <p class="pb">A product needed cost per tenant and per subscribed module, which its shared database could not show.</p>
+          <ul>
+            <li>Designed a database per tenant and module on shared Amazon RDS, so the cost of each pair is clear.</li>
+            <li>Recommended Aurora PostgreSQL Serverless v2 with row-level security for a multi-tenant config store.</li>
+            <li>Recommended tenant isolation for an agentic AI platform: row-level security, encryption and partitioning.</li>
+          </ul>
+          <p class="stk">Stack: Amazon RDS, Aurora PostgreSQL, row-level security, ElastiCache</p>
+        </div>
+        <div class="vis">
+          <div class="inst">
+            <p>Shared RDS instance</p>
+            <table class="tm">
+              <thead><tr><th scope="col"></th><th scope="col">Module 1</th><th scope="col">Module 2</th><th scope="col">Module 3</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Tenant A</th><td><i style="--w:72%"></i></td><td><i style="--w:38%"></i></td><td><i style="--w:55%"></i></td></tr>
+                <tr><th scope="row">Tenant B</th><td><i style="--w:90%"></i></td><td><i style="--w:24%"></i></td><td></td></tr>
+                <tr><th scope="row">Tenant C</th><td><i style="--w:46%"></i></td><td><i style="--w:64%"></i></td><td><i style="--w:30%"></i></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">Each database holds one tenant and one module, so its cost is that pair's cost. Sample layout; bars show relative cost.</p>
+        </div>
+      </article>
+
+      <article class="case">
+        <div>
+          <h4>About $300K in AWS savings through December 2026</h4>
+          <ul>
+            <li>Usage-based cost allocation in Python that splits shared database cost by real usage and goes to FinOps every month.</li>
+            <li>Cost anomaly detection across every AWS account, region and service.</li>
+            <li>Weekly reservation and rightsizing recommendations that drove a phased RI renewal.</li>
+            <li>Moved Amazon Redshift from RA3 to Graviton-based RG nodes and used RG's incremental snapshot billing for backups, cutting compute and backup cost by about 30%.</li>
+            <li>A Snowflake platform repo with Terraform provisioning, a chargeback pipeline and tagging.</li>
+          </ul>
+          <p class="stk">Stack: Python, SQL, Cost Explorer, Amazon Redshift, Snowflake, Terraform</p>
+        </div>
+        <div class="vis">
+          <ol class="route" style="--n:4" aria-label="Cost allocation route: collect cost and usage, map tenants, split by real usage, monthly chargeback">
+            <li><b>Collect</b><span>Cost Explorer and RDS usage</span></li>
+            <li><b>Map tenants</b><span>from app config</span></li>
+            <li class="key"><b>Split by usage</b><span>Python</span></li>
+            <li><b>Chargeback</b><span>to FinOps, monthly</span></li>
+          </ol>
+        </div>
+      </article>
+    </div>
+
+    <div class="grp">
+      <h3>Reliability and security at scale</h3>
+      <ul class="facts">
+        <li><b>93</b><span>Aurora PostgreSQL instances moved from 13 to 16.8 in one coordinated program, avoiding about $20.6K a month in extended support fees.</span></li>
+        <li><b>500+</b><span>clusters upgraded and reconfigured in bulk with Python and Boto3 automation.</span></li>
+        <li><b>2B rows</b><span>in a table missing indexes on key columns. Proved the fix on a parallel instance before recommending it.</span></li>
+        <li><b>SOC 2</b><span>database user and group reviews, with findings tracked to closure.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.tl{--lab:17em;margin-top:28px}
+.tl-axis{position:relative;height:1.6em;margin-left:calc(var(--lab) + 16px);font-size:13px;color:var(--mute)}
+.tl-axis span{position:absolute;transform:translateX(-50%)}
+.tl-axis span:first-child{transform:none}.tl-axis span:last-child{transform:translateX(-100%)}
+.tl-row{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);gap:8px 16px;align-items:center;padding:16px 0;border-top:1px solid var(--rule)}
+.tl-row:last-child{border-bottom:1px solid var(--rule)}
+.who b{display:block;font-weight:600}
+.who span{font-size:14px;color:var(--mute)}
+.tl-tr{position:relative;height:18px;border-radius:9px;background:var(--soft)}
+.tl-bar{position:absolute;inset:0 auto 0 var(--x);width:var(--w);border-radius:9px;background:var(--teal)}
+.tl-dot{position:absolute;top:2px;left:var(--x);width:14px;height:14px;border-radius:50%;background:var(--acc)}
+.tl-row p{grid-column:2;margin:0;font-size:15px;color:var(--mute)}
+@media (max-width:700px){.tl-row{grid-template-columns:1fr}.tl-row p{grid-column:1}.tl-axis{margin-left:0}}
+</style>
+<section id="experience" class="band">
+  <div class="wrap">
+    <h2 class="sec-h">Twelve years, from SQL Server to AI agents</h2>
+    <div class="tl">
+      <div class="tl-axis" aria-hidden="true"><span style="left:0">2012</span><span style="left:20%">2015</span><span style="left:40%">2018</span><span style="left:60%">2021</span><span style="left:80%">2024</span><span style="left:100%">2027</span></div>
+      <div class="tl-row">
+        <div class="who"><b>ZS Associates</b><span>Cloud Database Administration Lead, May 2017 to present</span></div>
+        <div class="tl-tr"><i class="tl-bar" style="--x:35.6%;--w:63.9%"></i></div>
+        <p>Run a 600+ instance AWS database estate and design the data architecture, cost pipelines and AI agents on Amazon Bedrock AgentCore around it.</p>
+      </div>
+      <div class="tl-row">
+        <div class="who"><b>Capgemini</b><span>Database Administrator, Apr 2014 to May 2017</span></div>
+        <div class="tl-tr"><i class="tl-bar" style="--x:15%;--w:20.6%"></i></div>
+        <p>SQL Server administration for 15+ projects for European clients, including on-call incident response.</p>
+      </div>
+      <div class="tl-row">
+        <div class="who"><b>DKTE Society's Textile and Engineering Institute</b><span>B.E., Information Technology, 2012</span></div>
+        <div class="tl-tr"><i class="tl-dot" style="--x:2.2%"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:28px 32px;margin-top:28px}
+.sk h3{margin:0 0 8px;padding-bottom:8px;border-bottom:2px solid var(--teal);font:600 16px Inter,system-ui,sans-serif;letter-spacing:0}
+.sk ul{margin:0;padding:0;list-style:none}
+.sk li{padding:6px 0;border-bottom:1px solid var(--rule);font-size:15px}
+</style>
+<section id="skills" class="band">
+  <div class="wrap">
+    <h2 class="sec-h">What I work with</h2>
+    <div class="sk">
+      <div><h3>Data architecture</h3><ul><li>Dimensional modeling, star schemas</li><li>Multi-tenant design</li><li>Row-level security</li><li>Data governance</li><li>FinOps cost allocation</li></ul></div>
+      <div><h3>Data engineering</h3><ul><li>Python, SQL</li><li>Spark (PySpark), Databricks</li><li>dbt</li><li>ETL and ELT pipelines</li><li>Boto3 automation</li></ul></div>
+      <div><h3>Databases</h3><ul><li>PostgreSQL, Aurora</li><li>Amazon RDS</li><li>Amazon Redshift (RA3, RG)</li><li>Snowflake</li><li>MySQL, SQL Server</li><li>ElastiCache (Redis, Valkey)</li></ul></div>
+      <div><h3>AI and agents</h3><ul><li>Amazon Bedrock AgentCore</li><li>LangChain, LangGraph</li><li>MCP and tool calling</li><li>RAG, pgvector, text-to-SQL</li><li>LLM evals</li></ul></div>
+      <div><h3>Cloud and security</h3><ul><li>AWS Lambda, EventBridge, IAM</li><li>Secrets Manager, RDS Proxy</li><li>Terraform</li><li>Splunk</li><li>SOC 2, HIPAA</li></ul></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+.contact{background:var(--field);color:#fff}
+.contact h2{font-size:clamp(32px,4.4vw,48px)}
+.contact p{max-width:60ch;margin:12px 0 0;color:rgba(255,255,255,.88)}
+.mail{display:block;margin-top:22px;font:400 clamp(22px,3.2vw,34px) "Libre Caslon Text",Georgia,serif;color:#fff;overflow-wrap:anywhere}
+.foot{padding-top:22px;padding-bottom:22px;border-top:1px solid rgba(255,255,255,.22);background:var(--field);color:rgba(255,255,255,.82);font-size:14px}
+.foot p{margin:0}
+</style>
+<section id="contact" class="band contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p>Open to Data Architect, Data Platform and AI Engineer roles, in India or abroad. My resume is available on request.</p>
+    <a class="mail" href="mailto:arinjay.tippannavar@gmail.com">arinjay.tippannavar@gmail.com</a>
+    <div class="cta">
+      <button class="btn solid" type="button" data-copy>Copy email</button>
+      <a class="btn" href="https://www.linkedin.com/in/arinjaytippannavar">LinkedIn profile</a>
+    </div>
+    <span class="status" data-copy-status aria-live="polite"></span>
+  </div>
+</section>
+<footer class="band foot">
+  <div class="wrap">
+    <p>Arinjay Tippannavar, Pune. Work examples come from my role at ZS Associates and are described at a high level.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const email = 'arinjay.tippannavar@gmail.com';
+  const notes = document.querySelectorAll('[data-copy-status]');
+  const show = (t) => notes.forEach((n) => { n.textContent = t; });
+  document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => {
+    const fail = () => show('Copy is blocked here. The address is ' + email);
+    if (!navigator.clipboard || !navigator.clipboard.writeText) { fail(); return; }
+    navigator.clipboard.writeText(email).then(() => show('Email copied: ' + email), fail);
+  }));
+}
+</script>
+</body>
+</html>
