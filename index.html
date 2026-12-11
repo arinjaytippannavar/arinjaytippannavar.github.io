@@ -123,8 +123,10 @@ code{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.9em;ove
 .sec-p{max-width:62ch;margin:10px 0 0;color:var(--mute)}
 .grp{margin-top:clamp(34px,5vw,60px)}
 .grp>h3{padding-bottom:12px;border-bottom:2px solid var(--ink);font-size:clamp(24px,3vw,30px)}
+.grp>.sec-p{margin-top:14px}
 .case{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,3.5vw,56px);padding:clamp(24px,3vw,36px) 0;border-bottom:1px solid var(--rule)}
 @media (max-width:1100px){.case{grid-template-columns:1fr}}
+.case.one{grid-template-columns:minmax(0,1fr);gap:16px}
 .case h4,.pair h4{font-size:clamp(22px,2.4vw,27px);line-height:1.15}
 .pb{margin:10px 0 0;color:var(--mute)}
 .case ul{margin:12px 0 0;padding-left:1.15em}
@@ -134,6 +136,7 @@ code{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.9em;ove
 .tag{display:inline-block;margin-left:10px;padding:2px 10px;border:1px solid var(--rule);border-radius:999px;font:600 13px Inter,system-ui,sans-serif;letter-spacing:0;color:var(--mute);vertical-align:middle}
 .vis{align-self:center;padding:clamp(18px,2.5vw,30px);border-radius:16px;background:var(--soft)}
 .vis .note{margin:20px 0 0;font-size:14px;color:var(--mute)}
+.cap{margin:0 0 14px;font-size:14px;font-weight:600}
 .route{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));margin:0;padding:0;list-style:none}
 .route li{position:relative;padding:38px 6px 0;text-align:center;font-size:14px;line-height:1.35}
 .route li::before{content:"";position:absolute;z-index:1;top:0;left:50%;width:26px;height:26px;margin-left:-13px;border:5px solid var(--teal);border-radius:50%;background:var(--bg)}
@@ -142,14 +145,40 @@ code{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.9em;ove
 .route b{display:block;font-weight:600}
 .route span{display:block;font-size:13px;color:var(--mute)}
 @media (max-width:600px){.route{grid-template-columns:1fr}.route li{padding:2px 0 20px 42px;text-align:left}.route li::before{left:0;margin-left:0}.route li:not(:last-child)::after{top:13px;left:10px;width:6px;height:100%}}
+.paths{display:grid;gap:26px}
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:clamp(20px,3.5vw,56px);padding:clamp(24px,3vw,36px) 0;border-bottom:1px solid var(--rule)}
 .pair p{margin:10px 0 0}
-.inst{padding:14px;border:2px solid var(--teal);border-radius:12px;background:var(--bg)}
-.inst p{margin:0;font-size:14px;font-weight:600}
-.tm{width:100%;border-collapse:separate;border-spacing:6px;font-size:13px}
-.tm th{font-weight:600;color:var(--mute);text-align:left;white-space:nowrap}
-.tm td{padding:14px 10px;border-radius:8px;background:var(--soft)}
-.tm i{display:block;width:var(--w);height:8px;border-radius:4px;background:var(--teal)}
+.pipes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:clamp(14px,2vw,22px);margin-top:24px}
+.pipe{display:flex;flex-direction:column;padding:clamp(18px,2.2vw,26px);border-radius:16px;background:var(--soft)}
+.pipe h4{font-size:clamp(20px,2vw,23px);line-height:1.15}
+.pipe p{margin:8px 0 0}
+.pipe .rt{margin-top:auto;padding-top:24px}
+.pipe .res{font-size:15px}
+.iso{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.iso>div{padding:12px;border-radius:12px;background:var(--bg)}
+.pic{display:flex;gap:6px;height:84px;margin-bottom:10px}
+.box{display:grid;flex:1;gap:4px;padding:5px;border:2px solid var(--teal);border-radius:8px}
+.rows{grid-template-rows:repeat(6,minmax(0,1fr))}
+.dbs{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr))}
+.box i{border-radius:3px}
+.t1{background:var(--teal)}.t2{background:var(--acc)}.t3{background:color-mix(in srgb,var(--ink) 45%,transparent)}
+.iso b{display:block;font-size:14px;line-height:1.3}
+.iso span{display:block;font-size:13px;color:var(--mute)}
+@media (max-width:600px){.iso{grid-template-columns:1fr}.pic{height:60px}}
+.dec{width:100%;border-collapse:collapse;font-size:15px}
+.dec th{padding:8px 14px 8px 0;border-bottom:2px solid var(--ink);font-size:14px;font-weight:600;color:var(--mute);text-align:left}
+.dec td{padding:12px 14px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.dec td:first-child{font-weight:600}
+@media (max-width:700px){.dec thead{display:none}.dec tr{display:grid;padding:10px 0;border-bottom:1px solid var(--rule)}.dec td{padding:3px 0;border:0}.dec td::before{content:attr(data-l);display:block;font-size:13px;font-weight:400;color:var(--mute)}}
+.sw{display:grid;gap:12px}
+.sw-row{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;align-items:center;font-size:14px}
+.sw-tr{position:relative;height:16px;border-radius:8px;background:var(--bg)}
+.sw-bar{position:absolute;inset:0 auto 0 0;width:var(--w);border-radius:8px;background:var(--teal)}
+.sw-bar.alt{background:color-mix(in srgb,var(--ink) 35%,transparent)}
+.sw-bar.fade{background:linear-gradient(90deg,var(--teal) 75%,transparent)}
+.sw-axis{position:relative;height:1.5em;margin:8px 0 0 calc(8.5em + 12px);font-size:13px;color:var(--mute)}
+.sw-axis span{position:absolute;transform:translateX(-50%)}
+.sw-axis span:first-child{transform:none}.sw-axis span:last-child{transform:translateX(-100%)}
 .facts{margin:0;padding:0;list-style:none}
 .facts li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:20px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--rule)}
 .facts b{font:400 clamp(28px,3.4vw,38px)/1 "Libre Caslon Text",Georgia,serif;color:var(--teal);white-space:nowrap}
@@ -169,19 +198,14 @@ code{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.9em;ove
           <h4>A FinOps agent that answers with exact numbers</h4>
           <p class="pb">Finance answered cost questions by hand from large monthly spreadsheets.</p>
           <ul>
-            <li>Built the billing data mart in PostgreSQL, with SQL functions that return exact chargeback figures for any project and month.</li>
+            <li>Built an AI-ready billing data layer in PostgreSQL. Its SQL functions give the agent exact chargeback figures for any project and month.</li>
             <li>Connected it to a FinOps agent on Amazon Bedrock AgentCore through read-only access, and wrote the agent's prompt and knowledge base.</li>
           </ul>
           <p class="res">Accuracy validated with FinOps. Live as of December 2026.</p>
           <p class="stk">Stack: Amazon Bedrock AgentCore, PostgreSQL, SQL</p>
         </div>
         <div class="vis">
-          <ol class="route" style="--n:4" aria-label="Request route: finance question, FinOps agent on Bedrock AgentCore, read-only SQL, billing data">
-            <li><b>Finance question</b><span>in plain words</span></li>
-            <li><b>FinOps agent</b><span>Bedrock AgentCore</span></li>
-            <li class="key"><b>SQL functions</b><span>read-only, exact</span></li>
-            <li><b>Billing data</b><span>loaded monthly</span></li>
-          </ol>
+          <ol class="route" style="--n:4" aria-label="Request route: finance question, FinOps agent on Bedrock AgentCore, read-only SQL functions, AI-ready billing data layer"><li><b>Finance question</b><span>in plain words</span></li><li><b>FinOps agent</b><span>Bedrock AgentCore</span></li><li class="key"><b>SQL functions</b><span>read-only, exact</span></li><li><b>AI-ready data layer</b><span>billing, loaded monthly</span></li></ol>
           <p class="note">Numbers come from the database, not from the model, so they match the books.</p>
         </div>
       </article>
@@ -198,12 +222,7 @@ code{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.9em;ove
           <p class="stk">Stack: PostgreSQL roles, IAM, RDS Data API</p>
         </div>
         <div class="vis">
-          <ol class="route" style="--n:4" aria-label="Access route: agent request, gateway checks access, read-only query runs, access reviews">
-            <li><b>Agent request</b><span>from a user</span></li>
-            <li class="key"><b>Gateway</b><span>checks access</span></li>
-            <li><b>Query runs</b><span>read-only</span></li>
-            <li><b>Access reviews</b><span>approve and recertify</span></li>
-          </ol>
+          <ol class="route" style="--n:4" aria-label="Access route: agent request, gateway checks access, read-only query runs, access reviews"><li><b>Agent request</b><span>from a user</span></li><li class="key"><b>Gateway</b><span>checks access</span></li><li><b>Query runs</b><span>read-only</span></li><li><b>Access reviews</b><span>approve and recertify</span></li></ol>
         </div>
       </article>
 
@@ -218,12 +237,7 @@ code{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.9em;ove
           <p class="stk">Stack: Amazon Bedrock AgentCore, EventBridge</p>
         </div>
         <div class="vis">
-          <ol class="route" style="--n:4" aria-label="RCA route: database event, EventBridge trigger, AgentCore agent, emailed report">
-            <li><b>Database event</b><span>alarm or failover</span></li>
-            <li><b>EventBridge</b><span>starts the run</span></li>
-            <li class="key"><b>AgentCore agent</b><span>playbook and knowledge base</span></li>
-            <li><b>RCA report</b><span>sent by email</span></li>
-          </ol>
+          <ol class="route" style="--n:4" aria-label="RCA route: database event, EventBridge trigger, AgentCore agent, emailed report"><li><b>Database event</b><span>alarm or failover</span></li><li><b>EventBridge</b><span>starts the run</span></li><li class="key"><b>AgentCore agent</b><span>playbook and knowledge base</span></li><li><b>RCA report</b><span>sent by email</span></li></ol>
         </div>
       </article>
 
@@ -238,12 +252,7 @@ code{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.9em;ove
           <p class="stk">Stack: Python, Flask, Amazon Bedrock, Aurora PostgreSQL, pgvector</p>
         </div>
         <div class="vis">
-          <ol class="route" style="--n:4" aria-label="RAG route: developer question, pgvector search, LLM on Bedrock, SQL suggestion">
-            <li><b>Developer question</b><span>what to query</span></li>
-            <li class="key"><b>pgvector search</b><span>Aurora PostgreSQL</span></li>
-            <li><b>LLM</b><span>Amazon Bedrock</span></li>
-            <li><b>SQL suggestion</b><span>written and tuned</span></li>
-          </ol>
+          <ol class="route" style="--n:4" aria-label="RAG route: developer question, pgvector search, LLM on Bedrock, SQL suggestion"><li><b>Developer question</b><span>what to query</span></li><li class="key"><b>pgvector search</b><span>Aurora PostgreSQL</span></li><li><b>LLM</b><span>Amazon Bedrock</span></li><li><b>SQL suggestion</b><span>written and tuned</span></li></ol>
         </div>
       </article>
 
@@ -260,54 +269,124 @@ code{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.9em;ove
     </div>
 
     <div class="grp">
-      <h3>Data architecture and cost pipelines</h3>
+      <h3>Data pipelines I built</h3>
+      <p class="sec-p">With the platform changes further down, this work adds up to about $300K in AWS savings through December 2026.</p>
+      <div class="pipes">
+        <article class="pipe">
+          <h4>Billing data for AI</h4>
+          <p>Loads amortized AWS billing into PostgreSQL every month, modeled by project and month, so the FinOps agent can query it.</p>
+          <div class="rt"><ol class="route" style="--n:3" aria-label="Billing pipeline: AWS billing, load and model monthly, AI-ready data layer"><li><b>AWS billing</b><span>amortized</span></li><li class="key"><b>Load and model</b><span>every month</span></li><li><b>AI-ready layer</b><span>PostgreSQL</span></li></ol></div>
+        </article>
+        <article class="pipe">
+          <h4>Usage-based cost allocation</h4>
+          <p>Splits shared database cost by each tenant's real usage, from Cost Explorer data and tenant mappings in app config.</p>
+          <div class="rt"><ol class="route" style="--n:3" aria-label="Cost allocation: Cost Explorer and app config, split by usage, monthly chargeback"><li><b>Cost Explorer</b><span>plus app config</span></li><li class="key"><b>Split by usage</b><span>Python</span></li><li><b>Chargeback</b><span>to FinOps, monthly</span></li></ol></div>
+          <p class="res">Replaced equal splits that needed manual fixes.</p>
+        </article>
+        <article class="pipe">
+          <h4>Cost anomaly detection</h4>
+          <p>Checks cost for every AWS account, region and service against a dynamic baseline, with thresholds the team can tune.</p>
+          <div class="rt"><ol class="route" style="--n:3" aria-label="Anomaly detection: all accounts, dynamic baseline, alert"><li><b>All accounts</b><span>regions, services</span></li><li class="key"><b>Dynamic baseline</b><span>tunable thresholds</span></li><li><b>Alert</b><span>on a spike</span></li></ol></div>
+          <p class="res">Built after a large Redshift snapshot cost slipped past the old alerts.</p>
+        </article>
+        <article class="pipe">
+          <h4>Savings recommendation engine</h4>
+          <p>Turns RI capacity, RDS utilization and coverage into a weekly report on reservations, rightsizing, scheduling and serverless savings plans.</p>
+          <div class="rt"><ol class="route" style="--n:3" aria-label="Recommendation engine: utilization and coverage, recommend, weekly report"><li><b>Utilization</b><span>and RI coverage</span></li><li class="key"><b>Recommend</b><span>buy, resize, schedule</span></li><li><b>Weekly report</b><span>automated</span></li></ol></div>
+          <p class="res">Drove a phased RI renewal.</p>
+        </article>
+        <article class="pipe">
+          <h4>Snowflake platform as code</h4>
+          <p>Terraform provisions and bootstraps new Snowflake accounts, with a tagging framework and a monthly chargeback pipeline.</p>
+          <div class="rt"><ol class="route" style="--n:3" aria-label="Snowflake platform: Terraform, tagging, monthly chargeback"><li><b>Terraform</b><span>provision, bootstrap</span></li><li class="key"><b>Tagging</b><span>framework</span></li><li><b>Chargeback</b><span>monthly</span></li></ol></div>
+        </article>
+        <article class="pipe">
+          <h4>Config drift alerts</h4>
+          <p>Splunk searches flag ElastiCache settings that drift from the standard: 10 standardization alerts with a runbook.</p>
+          <div class="rt"><ol class="route" style="--n:3" aria-label="Drift alerts: ElastiCache settings, Splunk searches, alert"><li><b>ElastiCache</b><span>settings</span></li><li class="key"><b>Splunk searches</b><span>10 standards</span></li><li><b>Alert</b><span>with a runbook</span></li></ol></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="grp">
+      <h3>Architecture decisions</h3>
 
       <article class="case">
         <div>
-          <h4>Cost per tenant, by design</h4>
-          <p class="pb">A product needed cost per tenant and per subscribed module, which its shared database could not show.</p>
+          <h4>The right isolation level for each tenant workload</h4>
+          <p class="pb">Stronger isolation costs more, so each product gets the level its data and billing need.</p>
           <ul>
-            <li>Designed a database per tenant and module on shared Amazon RDS, so the cost of each pair is clear.</li>
-            <li>Recommended Aurora PostgreSQL Serverless v2 with row-level security for a multi-tenant config store.</li>
-            <li>Recommended tenant isolation for an agentic AI platform: row-level security, encryption and partitioning.</li>
+            <li>Shared database with row-level security for a small multi-tenant config store on Aurora PostgreSQL Serverless v2, recommended over DocumentDB.</li>
+            <li>A database per tenant and module on shared RDS for a product that needs cost per tenant and per subscribed module.</li>
+            <li>Dedicated ElastiCache instances after a multi-tenancy POC, where the team needed strict isolation and clear cost per tenant.</li>
+            <li>Row-level security with encryption, a partitioned chats table and two-step offboarding for an agentic AI platform's chat history.</li>
           </ul>
-          <p class="stk">Stack: Amazon RDS, Aurora PostgreSQL, row-level security, ElastiCache</p>
+          <p class="stk">Stack: Aurora PostgreSQL, Amazon RDS, ElastiCache, row-level security</p>
         </div>
         <div class="vis">
-          <div class="inst">
-            <p>Shared RDS instance</p>
-            <table class="tm">
-              <thead><tr><th scope="col"></th><th scope="col">Module 1</th><th scope="col">Module 2</th><th scope="col">Module 3</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Tenant A</th><td><i style="--w:72%"></i></td><td><i style="--w:38%"></i></td><td><i style="--w:55%"></i></td></tr>
-                <tr><th scope="row">Tenant B</th><td><i style="--w:90%"></i></td><td><i style="--w:24%"></i></td><td></td></tr>
-                <tr><th scope="row">Tenant C</th><td><i style="--w:46%"></i></td><td><i style="--w:64%"></i></td><td><i style="--w:30%"></i></td></tr>
-              </tbody>
-            </table>
+          <div class="iso" role="img" aria-label="Three isolation levels: a shared database with row-level security, a database per tenant on one instance, and a dedicated instance per tenant">
+            <div><div class="pic"><div class="box rows"><i class="t1"></i><i class="t2"></i><i class="t3"></i><i class="t1"></i><i class="t3"></i><i class="t2"></i></div></div><b>Shared database</b><span>row-level security</span></div>
+            <div><div class="pic"><div class="box dbs"><i class="t1"></i><i class="t1"></i><i class="t2"></i><i class="t2"></i><i class="t3"></i><i class="t3"></i></div></div><b>Database per tenant</b><span>on one shared instance</span></div>
+            <div><div class="pic"><div class="box"><i class="t1"></i></div><div class="box"><i class="t2"></i></div><div class="box"><i class="t3"></i></div></div><b>Dedicated instance</b><span>one per tenant</span></div>
           </div>
-          <p class="note">Each database holds one tenant and one module, so its cost is that pair's cost. Sample layout; bars show relative cost.</p>
+          <p class="note">Each colour is one tenant. Isolation and cost clarity rise from left to right, and so does spend.</p>
         </div>
       </article>
 
       <article class="case">
         <div>
-          <h4>About $300K in AWS savings through December 2026</h4>
+          <h4>One sign-in path for people, another for services <span class="tag">Proposal</span></h4>
+          <p class="pb">IAM database tokens expire every 15 minutes, leave a thin audit trail, do not cover SQL Server and throttle new connections.</p>
           <ul>
-            <li>Usage-based cost allocation in Python that splits shared database cost by real usage and goes to FinOps every month.</li>
-            <li>Cost anomaly detection across every AWS account, region and service.</li>
-            <li>Weekly reservation and rightsizing recommendations that drove a phased RI renewal.</li>
-            <li>Moved Amazon Redshift from RA3 to Graviton-based RG nodes and used RG's incremental snapshot billing for backups, cutting compute and backup cost by about 30%.</li>
-            <li>A Snowflake platform repo with Terraform provisioning, a chargeback pipeline and tagging.</li>
+            <li>Proposed Kerberos with Active Directory for DBA and project access, keeping IAM authentication for service accounts. The proposal is now being scoped as a project.</li>
+            <li>Designed the Secrets Manager structure and rotation strategy for apps: per-tenant and per-module secrets, master credentials, an RDS Proxy exception and retry guidance.</li>
           </ul>
-          <p class="stk">Stack: Python, SQL, Cost Explorer, Amazon Redshift, Snowflake, Terraform</p>
+          <p class="stk">Stack: Active Directory, Kerberos, IAM, Secrets Manager, RDS Proxy</p>
         </div>
         <div class="vis">
-          <ol class="route" style="--n:4" aria-label="Cost allocation route: collect cost and usage, map tenants, split by real usage, monthly chargeback">
-            <li><b>Collect</b><span>Cost Explorer and RDS usage</span></li>
-            <li><b>Map tenants</b><span>from app config</span></li>
-            <li class="key"><b>Split by usage</b><span>Python</span></li>
-            <li><b>Chargeback</b><span>to FinOps, monthly</span></li>
-          </ol>
+          <div class="paths">
+            <ol class="route" style="--n:3" aria-label="People sign in with Kerberos through Active Directory"><li><b>People</b><span>DBAs and project teams</span></li><li class="key"><b>Kerberos</b><span>Active Directory</span></li><li><b>Database</b><span>audited sign-in</span></li></ol>
+            <ol class="route" style="--n:3" aria-label="Services sign in with IAM authentication"><li><b>Services</b><span>service accounts</span></li><li><b>IAM auth</b><span>short-lived tokens</span></li><li><b>Database</b></li></ol>
+            <ol class="route" style="--n:3" aria-label="Apps get credentials from Secrets Manager with rotation"><li><b>Apps</b><span>per tenant and module</span></li><li><b>Secrets Manager</b><span>rotated</span></li><li><b>Database</b></li></ol>
+          </div>
+        </div>
+      </article>
+
+      <article class="case one">
+        <div>
+          <h4>Engine choices, each with a reason</h4>
+          <p class="pb">Each workload gets the engine that fits it at the lowest cost.</p>
+        </div>
+        <table class="dec">
+          <thead><tr><th scope="col">Workload</th><th scope="col">Choice</th><th scope="col">Why</th></tr></thead>
+          <tbody>
+            <tr><td data-l="Workload">Caching across products</td><td data-l="Choice">Valkey as the default, Redis only where a third-party app needs it</td><td data-l="Why">Lower cost, newer features and an open license</td></tr>
+            <tr><td data-l="Workload">A Python job queue</td><td data-l="Choice">Node-based ElastiCache Valkey, not Redis Serverless or self-hosting on EKS</td><td data-l="Why">Serverless forces cluster mode, which the queue library does not support</td></tr>
+            <tr><td data-l="Workload">Small multi-tenant config data</td><td data-l="Choice">Aurora PostgreSQL with row-level security, not DocumentDB</td><td data-l="Why">Low volume, and DocumentDB has no row-level isolation</td></tr>
+            <tr><td data-l="Workload">A group of AI lab apps</td><td data-l="Choice">One database engine shared by every app</td><td data-l="Why">Avoids paying for a separate engine per app</td></tr>
+            <tr><td data-l="Workload">Aurora writer and read replica</td><td data-l="Choice">The same instance size for both</td><td data-l="Why">The replica must carry the full load after a failover</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="case">
+        <div>
+          <h4>Upgrades planned around support windows</h4>
+          <ul>
+            <li>Coordinated the Aurora PostgreSQL 13 to 16.8 upgrade for about 93 instances, avoiding about $20.6K a month in extended support charges.</li>
+            <li>Recommended keeping another product on 16.8 LTS instead of 16.13, which avoided a second upgrade cycle.</li>
+            <li>Moved Amazon Redshift from RA3 to Graviton-based RG nodes and used incremental snapshot billing for backups, cutting compute and backup cost by about 30%.</li>
+          </ul>
+          <p class="stk">Stack: Aurora PostgreSQL, Amazon Redshift (RA3, RG)</p>
+        </div>
+        <div class="vis">
+          <p class="cap">Support windows behind the version choice</p>
+          <div class="sw">
+            <div class="sw-row"><span>16.13</span><div class="sw-tr"><i class="sw-bar alt" style="--w:41.7%"></i></div></div>
+            <div class="sw-row"><span><b>16.8 LTS</b></span><div class="sw-tr"><i class="sw-bar fade" style="--w:100%"></i></div></div>
+          </div>
+          <div class="sw-axis" aria-hidden="true"><span style="left:0">2026</span><span style="left:25%">2027</span><span style="left:50%">2028</span><span style="left:75%">2029</span><span style="left:100%">2030</span></div>
+          <p class="note">16.13 support ends in September 2027; 16.8 LTS is supported into 2029.</p>
         </div>
       </article>
     </div>
@@ -315,7 +394,6 @@ code{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.9em;ove
     <div class="grp">
       <h3>Reliability and security at scale</h3>
       <ul class="facts">
-        <li><b>93</b><span>Aurora PostgreSQL instances moved from 13 to 16.8 in one coordinated program, avoiding about $20.6K a month in extended support fees.</span></li>
         <li><b>500+</b><span>clusters upgraded and reconfigured in bulk with Python and Boto3 automation.</span></li>
         <li><b>2B rows</b><span>in a table missing indexes on key columns. Proved the fix on a parallel instance before recommending it.</span></li>
         <li><b>SOC 2</b><span>database user and group reviews, with findings tracked to closure.</span></li>
@@ -345,7 +423,7 @@ code{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.9em;ove
     <div class="tl">
       <div class="tl-axis" aria-hidden="true"><span style="left:0">2012</span><span style="left:20%">2015</span><span style="left:40%">2018</span><span style="left:60%">2021</span><span style="left:80%">2024</span><span style="left:100%">2027</span></div>
       <div class="tl-row">
-        <div class="who"><b>ZS Associates</b><span>Cloud Database Administration Lead, May 2017 to present</span></div>
+        <div class="who"><b>ZS Associates</b><span>Senior Lead, Cloud Database Administration, May 2017 to present</span></div>
         <div class="tl-tr"><i class="tl-bar" style="--x:35.6%;--w:63.9%"></i></div>
         <p>Run a 600+ instance AWS database estate and design the data architecture, cost pipelines and AI agents on Amazon Bedrock AgentCore around it.</p>
       </div>
