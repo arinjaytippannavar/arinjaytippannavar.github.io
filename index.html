@@ -148,12 +148,21 @@ code{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.9em;ove
 .paths{display:grid;gap:26px}
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:clamp(20px,3.5vw,56px);padding:clamp(24px,3vw,36px) 0;border-bottom:1px solid var(--rule)}
 .pair p{margin:10px 0 0}
-.pipes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:clamp(14px,2vw,22px);margin-top:24px}
+.pipes{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(14px,2vw,22px);margin-top:24px}
+@media (min-width:760px){.pipes{grid-template-columns:repeat(2,minmax(0,1fr))}.pipes>.pipe:last-child{grid-column:1/-1}}
+@media (min-width:1140px){.pipes{grid-template-columns:repeat(3,minmax(0,1fr))}.pipes>.pipe:last-child{grid-column:auto}}
 .pipe{display:flex;flex-direction:column;padding:clamp(18px,2.2vw,26px);border-radius:16px;background:var(--soft)}
 .pipe h4{font-size:clamp(20px,2vw,23px);line-height:1.15}
 .pipe p{margin:8px 0 0}
 .pipe .rt{margin-top:auto;padding-top:24px}
 .pipe .res{font-size:15px}
+.route.v{grid-template-columns:minmax(0,1fr)}
+.route.v li{padding:2px 0 24px 42px;text-align:left}
+.route.v li::before{left:0;margin-left:0}
+.route.v li:not(:last-child)::after{top:13px;left:10px;width:6px;height:100%}
+.route li.chk::before{content:"\2713";display:grid;place-items:center;background:var(--teal);color:var(--bg);font:700 13px/1 Inter,system-ui,sans-serif}
+@media (min-width:760px){.pipe.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,44px);align-items:start}.pipe.wide .rt{margin:0;padding:0}}
+@media (min-width:1140px){.pipe.wide{grid-column:span 2;grid-row:span 2}.pipe.wide .rt{align-self:stretch}.pipe.wide .route{height:100%;grid-template-rows:repeat(6,minmax(0,1fr))}}
 .iso{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .iso>div{padding:12px;border-radius:12px;background:var(--bg)}
 .pic{display:flex;gap:6px;height:84px;margin-bottom:10px}
@@ -199,6 +208,7 @@ code{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.9em;ove
           <p class="pb">Finance answered cost questions by hand from large monthly spreadsheets.</p>
           <ul>
             <li>Built an AI-ready billing data layer in PostgreSQL. Its SQL functions give the agent exact chargeback figures for any project and month.</li>
+            <li>Each monthly load is validated at the source, cleaned, validated on import, then reconciled against source cost totals.</li>
             <li>Connected it to a FinOps agent on Amazon Bedrock AgentCore through read-only access, and wrote the agent's prompt and knowledge base.</li>
           </ul>
           <p class="res">Accuracy validated with FinOps. Live as of December 2026.</p>
@@ -272,10 +282,16 @@ code{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.9em;ove
       <h3>Data pipelines I built</h3>
       <p class="sec-p">With the platform changes further down, this work adds up to about $300K in AWS savings through December 2026.</p>
       <div class="pipes">
-        <article class="pipe">
-          <h4>Billing data for AI</h4>
-          <p>Loads amortized AWS billing into PostgreSQL every month, modeled by project and month, so the FinOps agent can query it.</p>
-          <div class="rt"><ol class="route" style="--n:3" aria-label="Billing pipeline: AWS billing, load and model monthly, AI-ready data layer"><li><b>AWS billing</b><span>amortized</span></li><li class="key"><b>Load and model</b><span>every month</span></li><li><b>AI-ready layer</b><span>PostgreSQL</span></li></ol></div>
+        <article class="pipe wide">
+          <div class="pt">
+            <h4>Validated billing data for AI</h4>
+            <p>Loads amortized AWS billing into PostgreSQL every month, modeled by project and month for the FinOps agent.</p>
+            <p>Each load runs source validation, data cleaning and import validation, then a post-load cost reconciliation that checks the loaded figures match the source.</p>
+            <p class="res">Replaced cost answers worked out by hand from large monthly spreadsheets.</p>
+          </div>
+          <div class="rt">
+            <ol class="route v" aria-label="Billing pipeline: AWS billing, source validation, data cleaning, import validation, cost reconciliation with the source, AI-ready data layer"><li><b>AWS billing</b><span>amortized, every month</span></li><li class="chk"><b>Source validation</b><span>checked before load</span></li><li><b>Data cleaning</b><span>prepared for load</span></li><li class="chk"><b>Import validation</b><span>checked on import</span></li><li class="chk"><b>Cost reconciliation</b><span>loaded cost matches the source</span></li><li class="key"><b>AI-ready data layer</b><span>PostgreSQL, read by the agent</span></li></ol>
+          </div>
         </article>
         <article class="pipe">
           <h4>Usage-based cost allocation</h4>
